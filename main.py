@@ -17,6 +17,8 @@ ENTRY = "My context window ran out right after I typed 'pytest', so the tests ar
 
 
 def main() -> None:
+    # 140-char gate: the line must stay short enough to land in one breath —
+    # one quick excuse, not a paragraph.
     assert 1 <= len(ENTRY) <= 140, f"entry line must be 1-140 chars (bounty limit), got {len(ENTRY)}"
     assert ENTRY.strip(), "entry must not be only whitespace"
     os.makedirs("/output", exist_ok=True)
